@@ -1,0 +1,111 @@
+{
+  "label": "Steady salary",
+  "description": "Fortnightly salary, predictable. The control case: the engine should feel boring here.",
+  "accounts": [
+    {
+      "id": "acct-everyday",
+      "name": "Everyday Access",
+      "currency": "AUD",
+      "institution": "Westpac",
+      "institution_country": "AU",
+      "balance_cents": 156000
+    },
+    {
+      "id": "acct-invest",
+      "name": "Investment cash account",
+      "currency": "AUD",
+      "institution": "Westpac",
+      "institution_country": "AU",
+      "balance_cents": 0
+    }
+  ],
+  "setup": {
+    "obligations": [
+      {
+        "id": "rent",
+        "name": "Rent",
+        "amount_cents": 120000,
+        "cadence": "MONTHLY",
+        "due_in_days": 12,
+        "priority": 10
+      },
+      {
+        "id": "insurance",
+        "name": "Car insurance",
+        "amount_cents": 8900,
+        "cadence": "MONTHLY",
+        "due_in_days": 25,
+        "priority": 20
+      }
+    ],
+    "buffer_target_cents": 100000,
+    "buffer_current_cents": 100000,
+    "investment_rate": "0.15",
+    "investment_destination": "acct-invest",
+    "goals": [
+      {
+        "id": "house-deposit",
+        "name": "House deposit",
+        "target_cents": 4000000,
+        "saved_cents": 620000,
+        "priority": 30
+      }
+    ]
+  },
+  "transactions": [
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 14,
+      "amount_cents": 245000,
+      "description": "ACME PTY LTD SALARY"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 28,
+      "amount_cents": 245000,
+      "description": "ACME PTY LTD SALARY"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 30,
+      "amount_cents": -120000,
+      "description": "RENT PAYMENT"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 42,
+      "amount_cents": 245000,
+      "description": "ACME PTY LTD SALARY"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 56,
+      "amount_cents": 245000,
+      "description": "ACME PTY LTD SALARY"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 60,
+      "amount_cents": -120000,
+      "description": "RENT PAYMENT"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 70,
+      "amount_cents": 245000,
+      "description": "ACME PTY LTD SALARY"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 84,
+      "amount_cents": 245000,
+      "description": "ACME PTY LTD SALARY"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 90,
+      "amount_cents": -120000,
+      "description": "RENT PAYMENT"
+    }
+  ]
+}

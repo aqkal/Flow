@@ -1,0 +1,303 @@
+{
+  "label": "US freelancer",
+  "description": "Same engine, United States account. Region comes from the bank, never a toggle.",
+  "accounts": [
+    {
+      "id": "acct-everyday",
+      "name": "Everyday Checking",
+      "currency": "USD",
+      "institution": "Chase",
+      "institution_country": "US",
+      "balance_cents": 88400
+    },
+    {
+      "id": "acct-invest",
+      "name": "Brokerage cash account",
+      "currency": "USD",
+      "institution": "Chase",
+      "institution_country": "US",
+      "balance_cents": 0
+    }
+  ],
+  "setup": {
+    "obligations": [
+      {
+        "id": "rent",
+        "name": "Rent",
+        "amount_cents": 210000,
+        "cadence": "MONTHLY",
+        "due_in_days": 11,
+        "priority": 10
+      },
+      {
+        "id": "health",
+        "name": "Health insurance",
+        "amount_cents": 48000,
+        "cadence": "MONTHLY",
+        "due_in_days": 5,
+        "priority": 15
+      }
+    ],
+    "goals": [
+      {
+        "id": "tax-set-aside",
+        "name": "Quarterly tax",
+        "target_cents": 320000,
+        "saved_cents": 45000,
+        "priority": 25
+      }
+    ],
+    "buffer_target_cents": 150000,
+    "buffer_current_cents": 40000,
+    "investment_rate": "0.12",
+    "investment_destination": "acct-invest"
+  },
+  "transactions": [
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 4,
+      "amount_cents": 38500,
+      "description": "STRIPE TRANSFER PAYOUT"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 8,
+      "amount_cents": 42000,
+      "description": "STRIPE TRANSFER PAYOUT"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 9,
+      "amount_cents": 22000,
+      "description": "UPWORK ESCROW RELEASE"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 12,
+      "amount_cents": 38500,
+      "description": "STRIPE TRANSFER PAYOUT"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 13,
+      "amount_cents": -7800,
+      "description": "SHELL OIL record"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 16,
+      "amount_cents": 61000,
+      "description": "STRIPE TRANSFER PAYOUT"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 18,
+      "amount_cents": 18000,
+      "description": "UPWORK ESCROW RELEASE"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 20,
+      "amount_cents": 38500,
+      "description": "STRIPE TRANSFER PAYOUT"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 24,
+      "amount_cents": 51000,
+      "description": "STRIPE TRANSFER PAYOUT"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 26,
+      "amount_cents": -7800,
+      "description": "SHELL OIL record"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 27,
+      "amount_cents": 22000,
+      "description": "UPWORK ESCROW RELEASE"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 28,
+      "amount_cents": 38500,
+      "description": "STRIPE TRANSFER PAYOUT"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 32,
+      "amount_cents": 61000,
+      "description": "STRIPE TRANSFER PAYOUT"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 36,
+      "amount_cents": 42000,
+      "description": "STRIPE TRANSFER PAYOUT"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 36,
+      "amount_cents": 22000,
+      "description": "UPWORK ESCROW RELEASE"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 39,
+      "amount_cents": -7800,
+      "description": "SHELL OIL record"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 40,
+      "amount_cents": 61000,
+      "description": "STRIPE TRANSFER PAYOUT"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 44,
+      "amount_cents": 42000,
+      "description": "STRIPE TRANSFER PAYOUT"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 45,
+      "amount_cents": 22000,
+      "description": "UPWORK ESCROW RELEASE"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 48,
+      "amount_cents": 42000,
+      "description": "STRIPE TRANSFER PAYOUT"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 52,
+      "amount_cents": 61000,
+      "description": "STRIPE TRANSFER PAYOUT"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 52,
+      "amount_cents": -7800,
+      "description": "SHELL OIL record"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 54,
+      "amount_cents": 18000,
+      "description": "UPWORK ESCROW RELEASE"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 56,
+      "amount_cents": 42000,
+      "description": "STRIPE TRANSFER PAYOUT"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 60,
+      "amount_cents": 61000,
+      "description": "STRIPE TRANSFER PAYOUT"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 63,
+      "amount_cents": 18000,
+      "description": "UPWORK ESCROW RELEASE"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 64,
+      "amount_cents": 42000,
+      "description": "STRIPE TRANSFER PAYOUT"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 65,
+      "amount_cents": -7800,
+      "description": "SHELL OIL record"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 68,
+      "amount_cents": 51000,
+      "description": "STRIPE TRANSFER PAYOUT"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 72,
+      "amount_cents": 42000,
+      "description": "STRIPE TRANSFER PAYOUT"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 72,
+      "amount_cents": 18000,
+      "description": "UPWORK ESCROW RELEASE"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 76,
+      "amount_cents": 51000,
+      "description": "STRIPE TRANSFER PAYOUT"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 78,
+      "amount_cents": -7800,
+      "description": "SHELL OIL record"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 80,
+      "amount_cents": 51000,
+      "description": "STRIPE TRANSFER PAYOUT"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 81,
+      "amount_cents": 18000,
+      "description": "UPWORK ESCROW RELEASE"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 84,
+      "amount_cents": 38500,
+      "description": "STRIPE TRANSFER PAYOUT"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 88,
+      "amount_cents": 38500,
+      "description": "STRIPE TRANSFER PAYOUT"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 90,
+      "amount_cents": 18000,
+      "description": "UPWORK ESCROW RELEASE"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 17,
+      "amount_cents": 145000,
+      "description": "CONTRACT PAYMENT INVOICE 2291"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 11,
+      "amount_cents": 26000,
+      "description": "VENMO CASHOUT"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 29,
+      "amount_cents": 9400,
+      "description": "REFUND B&H PHOTO"
+    }
+  ]
+}

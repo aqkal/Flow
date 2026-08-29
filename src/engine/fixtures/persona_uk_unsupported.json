@@ -1,0 +1,121 @@
+{
+  "label": "UK account (unsupported)",
+  "description": "A GBP account at a UK bank. Flow must refuse it rather than guess a region.",
+  "accounts": [
+    {
+      "id": "acct-everyday",
+      "name": "Current Account",
+      "currency": "GBP",
+      "institution": "Monzo",
+      "institution_country": "GB",
+      "balance_cents": 51200
+    }
+  ],
+  "setup": {
+    "obligations": [
+      {
+        "id": "rent",
+        "name": "Rent",
+        "amount_cents": 90000,
+        "cadence": "MONTHLY",
+        "due_in_days": 8,
+        "priority": 10
+      }
+    ],
+    "buffer_target_cents": 0,
+    "buffer_current_cents": 0,
+    "investment_rate": "0.10"
+  },
+  "transactions": [
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 2,
+      "amount_cents": 30000,
+      "description": "DELIVEROO RIDER PAYMENT"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 6,
+      "amount_cents": 30000,
+      "description": "DELIVEROO RIDER PAYMENT"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 10,
+      "amount_cents": 30000,
+      "description": "DELIVEROO RIDER PAYMENT"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 14,
+      "amount_cents": 30000,
+      "description": "DELIVEROO RIDER PAYMENT"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 18,
+      "amount_cents": 30000,
+      "description": "DELIVEROO RIDER PAYMENT"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 22,
+      "amount_cents": 30000,
+      "description": "DELIVEROO RIDER PAYMENT"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 26,
+      "amount_cents": 30000,
+      "description": "DELIVEROO RIDER PAYMENT"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 30,
+      "amount_cents": 30000,
+      "description": "DELIVEROO RIDER PAYMENT"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 34,
+      "amount_cents": 30000,
+      "description": "DELIVEROO RIDER PAYMENT"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 38,
+      "amount_cents": 30000,
+      "description": "DELIVEROO RIDER PAYMENT"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 42,
+      "amount_cents": 30000,
+      "description": "DELIVEROO RIDER PAYMENT"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 46,
+      "amount_cents": 30000,
+      "description": "DELIVEROO RIDER PAYMENT"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 50,
+      "amount_cents": 30000,
+      "description": "DELIVEROO RIDER PAYMENT"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 54,
+      "amount_cents": 30000,
+      "description": "DELIVEROO RIDER PAYMENT"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 58,
+      "amount_cents": 30000,
+      "description": "DELIVEROO RIDER PAYMENT"
+    }
+  ]
+}

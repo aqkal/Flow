@@ -1,0 +1,159 @@
+{
+  "label": "Messy and ambiguous",
+  "description": "Every classification edge case at once: internal transfers, refunds, a loan, government payments, and credits the rules cannot place.",
+  "accounts": [
+    {
+      "id": "acct-everyday",
+      "name": "Everyday Access",
+      "currency": "AUD",
+      "institution": "ANZ",
+      "institution_country": "AU",
+      "balance_cents": 8800
+    },
+    {
+      "id": "acct-invest",
+      "name": "Investment cash account",
+      "currency": "AUD",
+      "institution": "ANZ",
+      "institution_country": "AU",
+      "balance_cents": 0
+    }
+  ],
+  "setup": {
+    "obligations": [
+      {
+        "id": "rent",
+        "name": "Rent",
+        "amount_cents": 95000,
+        "cadence": "FORTNIGHTLY",
+        "due_in_days": 6,
+        "priority": 10
+      },
+      {
+        "id": "childcare",
+        "name": "Childcare",
+        "amount_cents": 42000,
+        "cadence": "WEEKLY",
+        "due_in_days": 2,
+        "priority": 15
+      }
+    ],
+    "buffer_target_cents": 30000,
+    "buffer_current_cents": 0,
+    "investment_rate": "0.05",
+    "investment_destination": "acct-invest",
+    "goals": [
+      {
+        "id": "school-fees",
+        "name": "School fees",
+        "target_cents": 130000,
+        "saved_cents": 0,
+        "priority": 40
+      }
+    ]
+  },
+  "transactions": [
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 2,
+      "amount_cents": 30000,
+      "description": "OSKO PAYMENT FROM K NGUYEN"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 4,
+      "amount_cents": 18500,
+      "description": "MENULOG COURIER PAYOUT"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 6,
+      "amount_cents": 40000,
+      "description": "TRANSFER FROM SAVINGS"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 8,
+      "amount_cents": 62000,
+      "description": "CENTRELINK FAMILY TAX BENEFIT"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 11,
+      "amount_cents": 25000,
+      "description": "REFUND QANTAS AIRWAYS"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 13,
+      "amount_cents": 90000,
+      "description": "CASH ADVANCE PERSONAL LOAN"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 15,
+      "amount_cents": 47000,
+      "description": "AIRTASKER PAYOUT TASK 55120"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 18,
+      "amount_cents": 21000,
+      "description": "PAYID CREDIT M OBRIEN"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 20,
+      "amount_cents": 33000,
+      "description": "UBER BV DRIVER PAYOUT"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 24,
+      "amount_cents": 15000,
+      "description": "BPAY CREDIT REF 88213"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 27,
+      "amount_cents": 52000,
+      "description": "CONTRACT PAYMENT INVOICE 0042"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 31,
+      "amount_cents": 19000,
+      "description": "DOORDASH AU WEEKLY PAYOUT"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 36,
+      "amount_cents": 28000,
+      "description": "ACME PTY LTD PAYROLL"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 40,
+      "amount_cents": -6500,
+      "description": "WOOLWORTHS METRO"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 44,
+      "amount_cents": 24000,
+      "description": "UBER BV DRIVER PAYOUT"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 51,
+      "amount_cents": 61000,
+      "description": "AIRTASKER PAYOUT TASK 41007"
+    },
+    {
+      "account_id": "acct-everyday",
+      "days_ago": 58,
+      "amount_cents": 30500,
+      "description": "MENULOG COURIER PAYOUT"
+    }
+  ]
+}

@@ -1,0 +1,256 @@
+/**
+ * Switzer for the interface, Outfit for the wordmark.
+ *
+ * Not Inter. Inter is the default every generated interface reaches for, which
+ * is precisely why it reads as generic. The premium references all ship custom
+ * faces (Stripe's Söhne, Ramp's Lausanne, Mercury's Arcadia, Vercel's Geist);
+ * Switzer is the closest freely licensed equivalent to that grotesk family.
+ *
+ * The wordmark is Outfit at 600, chosen by rendering a dozen candidates at size
+ * and comparing them rather than picking from a list. Its geometric, near
+ * circular o and open w give "flow" a roundness the interface face does not
+ * have, which is what a mark needs: letterforms that belong to the brand and
+ * nowhere else in the product. Space Grotesk was excluded for the same reason
+ * as Inter, being over-reached-for enough to read as a default.
+ */
+@import url("https://api.fontshare.com/v2/css?f[]=switzer@300,400,500,600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-canvas font-sans text-body text-muted;
+    position: relative;
+  }
+
+  /**
+   * Film grain.
+   *
+   * A large flat dark field renders as a slightly dead surface, and on cheaper
+   * panels it bands. A few percent of noise breaks the banding and gives the
+   * black some depth. Fixed, non-interactive, and far too faint to read as
+   * texture; you notice it only when it is removed.
+   */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.022;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Figures must not reflow as digits change, and a slashed zero cannot be
+     mistaken for an O in a column of money. */
+  .fig {
+    font-variant-numeric: tabular-nums slashed-zero;
+  }
+
+  ::selection {
+    @apply bg-accent/30 text-ink;
+  }
+
+  /**
+   * Focus as an outline, never as a ring.
+   *
+   * A Tailwind ring is two stacked box-shadows: an opaque offset painted in the
+   * canvas colour, then the accent on top of it. On any surface that is not the
+   * canvas, and on any control that already draws its own border, that opaque
+   * layer paints a hard rectangle over the control. Inside a bordered field it
+   * read as a second wireframe box floating on the input.
+   *
+   * An outline has none of that. It follows the element's own border-radius,
+   * sits outside the border rather than over it, and paints nothing in the
+   * offset gap, so whatever surface the control is on shows through.
+   *
+   * Controls that draw their own focus treatment on a wrapper opt out with
+   * `outline-none`, which lands in the utilities layer and so wins here.
+   */
+  :focus-visible {
+    outline: 2px solid rgba(94, 106, 210, 0.85);
+    outline-offset: 2px;
+  }
+
+  /* Removes the 300ms double-tap-zoom delay on touch, and replaces the default
+     grey flash with something that belongs to this palette. */
+  button,
+  [role="option"],
+  a,
+  input,
+  label {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: rgba(94, 106, 210, 0.18);
+  }
+
+  select option {
+    @apply bg-s2 text-ink;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 9999px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.16);
+    background-clip: content-box;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply text-eyebrow font-medium uppercase text-faint;
+  }
+
+  .wordmark {
+    font-family: "Outfit", "Switzer", system-ui, sans-serif;
+  }
+
+  /* Sub-pixel hairlines, as measured on Linear and Mercury (both 0.55px). A
+     full pixel at this contrast draws a box around content; half a pixel reads
+     as a seam within it. */
+  .hair-t {
+    @apply border-t border-hair;
+    border-top-width: 0.5px;
+  }
+  .hair-b {
+    @apply border-b border-hair;
+    border-bottom-width: 0.5px;
+  }
+  .hair-l {
+    @apply border-l border-hair;
+    border-left-width: 0.5px;
+  }
+  .hair-box {
+    @apply border border-hair;
+    border-width: 0.5px;
+  }
+
+  /**
+   * A single faint pool of light behind the headline.
+   *
+   * Not the purple-to-cyan wash that marks a generated page: one very low
+   * opacity radial in the accent hue, sitting behind the most important thing
+   * on the screen so the eye lands there first.
+   */
+  .ambient {
+    position: relative;
+  }
+  .ambient::before {
+    content: "";
+    position: absolute;
+    left: -12%;
+    top: -60%;
+    width: 60%;
+    height: 260%;
+    pointer-events: none;
+    z-index: -1;
+    background: radial-gradient(
+      ellipse at center,
+      rgba(94, 106, 210, 0.1) 0%,
+      rgba(94, 106, 210, 0.03) 38%,
+      transparent 68%
+    );
+  }
+
+  /**
+   * The sheet's height on a phone, written by hand for the fallback.
+   *
+   * `svh` is what this wants: `vh` on mobile Safari measures the viewport with
+   * the toolbars collapsed, so a sheet capped at 88vh has its footer sitting
+   * under the address bar until you scroll. The two declarations have to be
+   * adjacent for the older browser to keep the first, which a pair of Tailwind
+   * arbitrary values cannot guarantee because their order in the output depends
+   * on how the classes sort.
+   */
+  .sheet-height {
+    max-height: 88vh;
+    max-height: 88svh;
+  }
+  @media (min-width: 640px) {
+    .sheet-height {
+      max-height: none;
+    }
+  }
+
+  /* Home indicator on a modern iPhone overlaps a footer pinned to the bottom
+     edge. Zero everywhere else. */
+  .safe-bottom {
+    padding-bottom: calc(0.875rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  /**
+   * A scrolling region that fades out where it meets the footer.
+   *
+   * A hard cut at the footer gives no sign that there is more below it, and a
+   * panel that looks finished when it is not is why people miss the last
+   * section of a form. Bottom edge only: fading the top as well would dim the
+   * first heading even when the panel is scrolled to the top and there is
+   * nothing above it to suggest. `mask-image` costs nothing and needs no scroll
+   * listener.
+   */
+  .scroll-fade {
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      #000 calc(100% - 24px),
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      #000 calc(100% - 24px),
+      transparent 100%
+    );
+  }
+
+  /* Reveal children in sequence. Cheaper than orchestrating per-element delays
+     in JS, and only touches transform and opacity. */
+  .stagger > * {
+    animation: rise 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .stagger > *:nth-child(1) { animation-delay: 0ms; }
+  .stagger > *:nth-child(2) { animation-delay: 45ms; }
+  .stagger > *:nth-child(3) { animation-delay: 90ms; }
+  .stagger > *:nth-child(4) { animation-delay: 135ms; }
+  .stagger > *:nth-child(5) { animation-delay: 180ms; }
+  .stagger > *:nth-child(6) { animation-delay: 225ms; }
+  .stagger > *:nth-child(7) { animation-delay: 270ms; }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
